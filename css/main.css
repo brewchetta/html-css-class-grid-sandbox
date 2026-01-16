@@ -16,7 +16,87 @@ html {
 body {
 	font-family: sans-serif;
 	margin: 30px;
+	/* display: grid; */
+	/* grid-template-areas:
+	"header header header"
+	"navbar navbar navbar"
+	"main   main   ad"
+	"footer footer ."; */
+	/* the . is an empty space */
+	/* grid-template-columns: 100px, 500px, 1000px; */
 }
+
+.flex {
+	border: solid blue 5px;
+	margin: 10px;
+	padding: 10px;
+	display: flex;
+	width: 500px;
+	height: 500px;
+
+	/* determines the main axis */
+	flex-direction: row;
+
+	/* justify content is the space between the items in flex */
+	justify-content: center;
+
+	/* align items is the space / position along the secondary axis */
+	align-items: flex-end;
+}
+
+.flex div {
+	padding: 10px;
+}
+
+.grid {
+	border: solid red 5px;
+	margin: 10px;
+	padding: 10px;
+	display: grid;
+	height: 700px;
+	grid-template-columns: repeat(4, 150px);
+	grid-template-rows: repeat(4, 150px);
+	
+	/* items has to do with how to position INSIDE a cell */
+
+	/* justify in grid is left to right --- HORIZONTAL */
+	/* align in grid is top to bottom --- VERTICAL */
+	justify-items: center;
+	align-items: center;
+
+	/* content is how all the cells get laid out together */
+	justify-content: start;
+	align-content: start;
+}
+
+.grid div {
+	padding: 10px;
+	color: white;
+}
+
+
+header {
+	grid-area: header;
+}
+
+main {
+	grid-area: main;
+}
+
+footer {
+	grid-area: footer;
+}
+
+nav {
+	grid-area: navbar;
+}
+
+.advertisement {
+	grid-area: ad;
+}
+
+
+
 
 /* NAV */
 
@@ -32,6 +112,10 @@ nav a {
 	padding: 0.5em;
 }
 
+
+
+
+
 /* HEADER */
 
 header {
@@ -45,7 +129,29 @@ header {
 /* MAIN */
 
 main {
+	padding: 15px 0 15px 0;
 	width: 100%;
+	height: 1000px;
+	display: grid;
+	grid-template-columns: repeat(4, 100px);
+	grid-auto-rows: 100px;
+	gap: 15px;
+	align-items: center;
+	justify-items: center;
+	justify-content: center;
+	align-content: center;
+}
+
+main :first-child {
+	order: 1;
+}
+
+main :nth-child(4) {
+	order: 2;
+}
+
+main :nth-child(14) {
+	order: -1;
 }
 
 main div {
@@ -57,6 +163,13 @@ main div {
 	text-transform: capitalize;
 }
 
+
+
+
+
+
+
+
 /* ADVERTISEMENT */
 
 .advertisement {
@@ -64,6 +177,7 @@ main div {
 	width: 300px;
 	position: relative;
 	cursor: pointer;
+	display: none;
 }
 
 .advertisement span {
@@ -91,6 +205,16 @@ footer {
 	background: var(--primary-bg);
 	padding: 1em;
 	color: white;
+	display: flex;
+	/* height: 500px; */
+	flex-direction: row;
+	justify-content: space-around;
+}
+
+footer div {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4em;
 }
 
 footer a {
